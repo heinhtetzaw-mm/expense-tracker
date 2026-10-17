@@ -1,6 +1,8 @@
 import sqlite3
 from datetime import datetime
-from flask import Flask, render_template, request, redirect, flash
+from zoneinfo import ZoneInfo
+
+from flask import Flask, flash, redirect, render_template, request
 
 app = Flask(__name__)
 app.secret_key = "dev"
@@ -42,7 +44,7 @@ def home():
     selected_year = request.args.get("year")
     selected_month = request.args.get("month")
 
-    now = datetime.now()
+    now = datetime.now(ZoneInfo("Asia/Tokyo"))
 
     if not selected_year:
         selected_year = now.year
@@ -54,7 +56,10 @@ def home():
     else:
         selected_month = int(selected_month)
 
-    month_prefix = f"{selected_year}-{selected_month:02d}"
+        month_prefix = f"{selected_year}-{selected_month:02d}"
+
+    if month_filter != "all":
+        month_filter = month_prefix
 
     if month_filter == "all":
         if selected_category:
