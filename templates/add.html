@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Add expense | Expense Tracker') }}{% endblock %}
+{% block page_name %}{{ _('Add expense') }}{% endblock %}
+{% block content_class %}wallet-content--edit{% endblock %}
+{% block intro %}
+<div class="wallet-intro">
+    <div>
+        <p class="wallet-eyebrow">{{ _('A SMALL ENTRY, A CLEARER PICTURE') }}</p>
+        <h1>{{ _('Add an expense.') }}</h1>
+        <p>{{ _("Capture the details while they're fresh.") }}</p>
+    </div>
+</div>
+{% endblock %}
+{% block content %}
+<section class="section-box wallet-edit-panel">
+    <h2>{{ _('Expense details') }}</h2>
+    <form method="POST" action="{{ url_for('add_expense') }}" class="edit-form">
+        {% include "expense_return_fields.html" %}
+        <label for="add-amount">{{ _('Amount (¥)') }}</label>
+        <input id="add-amount" type="number" name="amount" min="1" max="999999999999" step="1" value="{{ values.get('amount', '') }}" required>
+        <label for="add-category">{{ _('Category') }}</label>
+        <select id="add-category" name="category" required>
+            <option value="">{{ _('Select category') }}</option>
+            {% for category in categories %}
+            <option value="{{ category }}" {% if values.get('category') == category %}selected{% endif %}>{{ _(category) }}</option>
+            {% endfor %}
+        </select>
+        <label for="add-date">{{ _('Date') }}</label>
+        <input id="add-date" type="date" name="date" value="{{ values.get('date', '') }}" required>
+        <label for="add-note">{{ _('Note (optional)') }}</label>
+        <input id="add-note" type="text" name="note" value="{{ values.get('note', '') }}" placeholder="{{ _('What was it for?') }}">
+        <div class="edit-actions">
+            <a class="back-btn" href="{{ return_url }}">{{ _('Cancel') }}</a>
+            <button type="submit" class="primary-btn">{{ _('Save expense') }}</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

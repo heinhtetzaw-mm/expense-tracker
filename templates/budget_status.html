@@ -1,0 +1,21 @@
+{% if budget.amount is none %}
+<p class="budget-muted">{{ _('No budget set. Set a limit to see how much you have left.') }}</p>
+<p class="budget-spent">{{ _('Spent') }} <strong>¥{{ '{:,.0f}'.format(budget.spent) }}</strong></p>
+{% else %}
+<div class="budget-numbers">
+    <div><span>{{ _('Spent') }}</span><strong>¥{{ '{:,.0f}'.format(budget.spent) }}</strong></div>
+    <div><span>{{ _('Budget') }}</span><strong>¥{{ '{:,}'.format(budget.amount) }}</strong></div>
+    <div class="budget-balance {{ budget.status }}">
+        <span>{{ _('Over budget') if budget.remaining < 0 else _('Remaining') }}</span>
+        <strong>¥{{ '{:,.0f}'.format(budget.remaining|abs) }}</strong>
+    </div>
+</div>
+<progress class="budget-progress {{ budget.status }}" max="100" value="{{ budget.progress }}" aria-label="{{ _('{label} usage', label=_(label)) }}"></progress>
+<p class="budget-feedback {{ budget.status }}" role="status">
+    {% if budget.status == 'over' %}{{ _('Over budget by ¥{amount}.', amount='{:,.0f}'.format(budget.remaining|abs)) }}
+    {% elif budget.status == 'reached' %}{{ _("You've reached this budget.") }}
+    {% elif budget.status == 'near' %}{{ _("You're close to your limit.") }}
+    {% else %}{{ _('Within your budget.') }}{% endif %}
+    {{ _('{percent}% used.', percent='{:.0f}'.format(budget.percent)) }}
+</p>
+{% endif %}

@@ -1,40 +1,57 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
-    <meta charset="utf-8">
-    <title>Edit Expense</title>
-    <link rel="stylesheet" href="/static/style.css">
-</head>
+{% block title %}{{ _('Edit expense | Expense Tracker') }}{% endblock %}
+{% block page_name %}{{ _('Edit expense') }}{% endblock %}
+{% block content_class %}wallet-content--edit{% endblock %}
 
-<body>
-    <main class="wrap">
-        <h1>Edit Expense</h1>
+{% block intro %}
+<div class="wallet-intro">
+    <div>
+        <p class="wallet-eyebrow">{{ _('KEEP YOUR RECORDS UP TO DATE') }}</p>
+        <h1>{{ _('Edit expense.') }}</h1>
+        <p>{{ _('Adjust the details, then save your changes.') }}</p>
+    </div>
+</div>
+{% endblock %}
 
-        <section class="section-box">
+{% block content %}
+
+        <section class="section-box wallet-edit-panel">
+            <h2>{{ _('Expense details') }}</h2>
             <form method="POST" action="/edit/{{ expense['id'] }}" class="edit-form">
-                <input type="number" step="1" min="0" name="amount" value="{{ expense['amount']|int }}" required>
+                {% include "expense_return_fields.html" %}
+                <label for="edit-amount">{{ _('Amount (¥)') }}</label>
+                <input
+                    id="edit-amount"
+                    type="number"
+                    step="1"
+                    min="1"
+                    max="999999999999"
+                    name="amount"
+                    value="{{ expense['amount'] }}"
+                    required
+                >
 
-                <select name="category" required>
-                    <option value="Food" {% if expense['category']=="Food" %}selected{% endif %}>Food</option>
-                    <option value="Transport" {% if expense['category']=="Transport" %}selected{% endif %}>Transport
+                <label for="edit-category">{{ _('Category') }}</label>
+                <select id="edit-category" name="category" required>
+                    <option value="Food" {% if expense['category']=="Food" %}selected{% endif %}>{{ _('Food') }}</option>
+                    <option value="Transport" {% if expense['category']=="Transport" %}selected{% endif %}>{{ _('Transport') }}
                     </option>
-                    <option value="Shopping" {% if expense['category']=="Shopping" %}selected{% endif %}>Shopping
+                    <option value="Shopping" {% if expense['category']=="Shopping" %}selected{% endif %}>{{ _('Shopping') }}
                     </option>
-                    <option value="Other" {% if expense['category']=="Other" %}selected{% endif %}>Other</option>
+                    <option value="Other" {% if expense['category']=="Other" %}selected{% endif %}>{{ _('Other') }}</option>
                 </select>
 
-                <input type="date" name="date" value="{{ expense['date'] }}" required>
+                <label for="edit-date">{{ _('Date') }}</label>
+                <input id="edit-date" type="date" name="date" value="{{ expense['date'] }}" required>
 
-                <input type="text" name="note" value="{{ expense['note'] }}" placeholder="Note">
+                <label for="edit-note">{{ _('Note (optional)') }}</label>
+                <input id="edit-note" type="text" name="note" value="{{ expense['note'] }}" placeholder="{{ _('Note') }}">
 
                 <div class="edit-actions">
-                    <a href="/" class="back-btn">Back</a>
-                    <button type="submit" class="primary-btn">Save</button>
+                    <a href="{{ return_url }}" class="back-btn">{{ _('Cancel') }}</a>
+                    <button type="submit" class="primary-btn">{{ _('Save changes') }}</button>
                 </div>
             </form>
         </section>
-    </main>
-</body>
-
-</html>
+{% endblock %}

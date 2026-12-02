@@ -1,0 +1,10 @@
+<form method="POST" action="{{ url_for('set_language') }}" class="language-switcher">
+    <input type="hidden" name="csrf_token" value="{{ session['language_csrf'] }}">
+    <input type="hidden" name="return_to" value="{{ request.full_path if request.query_string else request.path }}">
+    <label for="interface-language">{{ _('Language') }}</label>
+    <select id="interface-language" name="language">
+        {% for code, name in languages.items() %}
+        <option value="{{ code }}" lang="{{ 'zh-Hans' if code == 'zh' else code }}" {% if code == language %}selected{% endif %}>{{ _(name) }}</option>
+        {% endfor %}
+    </select>
+</form>

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Expenses | Expense Tracker') }}{% endblock %}
+{% block page_name %}{{ _('Expenses') }}{% endblock %}
+{% block intro %}
+<div class="wallet-intro">
+    <div>
+        <p class="wallet-eyebrow">{{ _('THE DETAILS BEHIND YOUR DAY') }}</p>
+        <h1>{{ _('Every expense, in order.') }}</h1>
+        <p>{{ _('Browse your history, narrow it down, and keep your records up to date.') }}</p>
+    </div>
+    <a class="primary-btn" href="{{ url_for('add_expense', **return_context) }}">{{ _('+ Add expense') }}</a>
+</div>
+{% endblock %}
+{% block content %}
+<section class="section-box">
+    <h2>{{ _('Find your expenses') }}</h2>
+    <form method="GET" action="{{ url_for('expenses') }}" class="expense-filters">
+        <div class="form-field">
+            <label for="filter-period">{{ _('Period') }}</label>
+            <select name="month_filter" id="filter-period">
+                <option value="all" {% if month_filter == 'all' %}selected{% endif %}>{{ _('All time') }}</option>
+                <option value="selected" {% if month_filter != 'all' %}selected{% endif %}>{{ _('Selected month') }}</option>
+            </select>
+        </div>
+        {% include "month_fields.html" %}
+        <div class="form-field">
+            <label for="filter-category">{{ _('Category') }}</label>
+            <select name="category" id="filter-category">
+                <option value="">{{ _('All categories') }}</option>
+                {% for category in ['Food', 'Transport', 'Shopping', 'Other'] %}
+                <option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>{{ _(category) }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-field expense-search">
+            <label for="filter-search">{{ _('Search notes') }}</label>
+            <input id="filter-search" type="search" name="q" maxlength="200" value="{{ search }}" placeholder="{{ _('e.g. lunch') }}">
+        </div>
+        <button type="submit" class="primary-btn">{{ _('Apply filters') }}</button>
+        <a class="budget-link" href="{{ url_for('expenses') }}">{{ _('Reset') }}</a>
+    </form>
+    <p class="budget-muted">{{ _('Year and month apply when the period is “Selected month”.') }}</p>
+</section>
+<section class="section-box">
+    <div class="budget-section-heading">
+        <h2>{{ _('Expense history') }}</h2>
+        <p class="budget-muted">{{ _('1 entry') if expenses|length == 1 else _('{count} entries', count=expenses|length) }}</p>
+    </div>
+    {% include "expense_table.html" %}
+</section>
+{% endblock %}

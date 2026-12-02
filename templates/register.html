@@ -1,0 +1,63 @@
+{% extends "auth_base.html" %}
+
+{% block title %}{{ _('Create Account | Expense Tracker') }}{% endblock %}
+{% block heading %}{{ _('A fresh start.') }}{% endblock %}
+{% block description %}{{ _('Create your account and start tracking.') }}{% endblock %}
+
+{% block form %}
+        <form
+            method="POST"
+            action="{{ url_for('register') }}"
+            class="auth-form"
+        >
+            <div class="form-field">
+                <label for="username">{{ _('Username') }}</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    value="{{ username }}"
+                    minlength="3"
+                    maxlength="30"
+                    autocomplete="username"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="password">{{ _('Password') }}</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="confirm_password">{{ _('Confirm password') }}</label>
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="primary-btn auth-submit">
+                {{ _('Create account') }}
+            </button>
+        </form>
+{% endblock %}
+
+{% block account_link %}
+{{ _('Already have an account?') }} <a href="{{ url_for('login') }}">{{ _('Log in') }}</a>
+{% endblock %}

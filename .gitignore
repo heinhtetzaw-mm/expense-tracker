@@ -3,3 +3,9 @@ __pycache__/
 .DS_Store
 .vscode/
 expenses.db
+.local-backups/
+.env
+.env.*
+!.env.example
+*.db-shm
+*.db-wal

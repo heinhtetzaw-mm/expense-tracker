@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ html_language }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Expense Tracker{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='interactions.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+    <script id="ui-translations" type="application/json">{{ ui_translations|tojson }}</script>
+</head>
+<body class="auth-page warm-auth">
+    <div class="auth-language-bar">{% include "language_selector.html" %}</div>
+    <div class="auth-shell">
+        <aside class="auth-story" aria-label="Expense Tracker">
+            <div class="auth-brand"><span aria-hidden="true">e.</span> Expense Tracker</div>
+            <div class="auth-story-copy">
+                <p class="auth-eyebrow">{{ _('A LITTLE EVERYDAY CLARITY') }}</p>
+                <h2>{{ _('Make room for what matters.') }}</h2>
+                <p>{{ _('See where your money goes, one expense at a time.') }}</p>
+            </div>
+            <p class="auth-story-footer">{{ _('Small entries. A clearer picture.') }}</p>
+        </aside>
+        <main class="auth-card">
+            <p class="auth-eyebrow">{{ _('YOUR PERSONAL EXPENSE MANAGER') }}</p>
+            <h1>{% block heading %}{% endblock %}</h1>
+            <p class="auth-description">{% block description %}{% endblock %}</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <div class="notice {{ category }}" role="status">{{ message }}</div>
+            {% endfor %}
+            {% endwith %}
+
+            {% block form %}{% endblock %}
+            <p class="auth-switch">{% block account_link %}{% endblock %}</p>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+/* Shared interaction behavior for the wallet and authentication screens. */
+html {
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+}
+.wallet-page button,
+.wallet-page a,
+.warm-auth button,
+.warm-auth a {
+    transition: background-color 140ms ease, border-color 140ms ease,
+        color 140ms ease, box-shadow 140ms ease;
+    -webkit-tap-highlight-color: rgba(184, 92, 62, .12);
+    touch-action: manipulation;
+}
+.wallet-page a:hover,
+.wallet-page button:hover,
+.warm-auth a:hover,
+.warm-auth button:hover {
+    transform: none;
+}
+.wallet-page .value { font-variant-numeric: tabular-nums; }
+button.is-submitting {
+    cursor: wait;
+    opacity: .75;
+}
+/* Progressive enhancement: supported browsers crossfade normal page navigations. */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: 140ms; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    @view-transition { navigation: none; }
+    ::view-transition-group(*) { animation-duration: 0s; }
+    .wallet-page button,
+    .wallet-page a,
+    .warm-auth button,
+    .warm-auth a { transition: none; }
+}
+
+/* Language choice is shared by signed-in and signed-out screens. */
+.language-switcher {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    min-width: 0;
+}
+.language-switcher label { font-size: 12px; color: #806e63; }
+.language-switcher select {
+    width: auto;
+    min-width: 130px;
+    max-width: 100%;
+    min-height: 44px;
+    font-size: 14px;
+    border-color: #ded4cb;
+    background-color: #fffdfb;
+}
+.auth-language-bar { width: 100%; max-width: 960px; display: flex; justify-content: flex-end; }
+.warm-auth { flex-direction: column; gap: 18px; }
+html:not([lang="en"]) .wallet-page,
+html:not([lang="en"]) .warm-auth {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Apple SD Gothic Neo", "Myanmar Sangam MN", "Myanmar Text", sans-serif;
+}
+html:not([lang="en"]) .wallet-page h1,
+html:not([lang="en"]) .warm-auth h1,
+html:not([lang="en"]) .auth-story h2 { font-family: inherit; letter-spacing: 0; line-height: 1.4; }
+html:not([lang="en"]) .wallet-eyebrow,
+html:not([lang="en"]) .auth-eyebrow { letter-spacing: 0; line-height: 1.8; }
+html[lang="my"] body { line-height: 1.9; }
+html[lang="my"] .wallet-nav a,
+html[lang="my"] button,
+html[lang="my"] input,
+html[lang="my"] select { line-height: 1.8; }
+.wallet-nav a { overflow-wrap: anywhere; }
+.wallet-intro h1 { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+    .language-switcher { width: 100%; gap: 8px; }
+    .language-switcher select { flex: 1; min-width: 0; }
+    .language-switcher label { flex-basis: 100%; }
+    .wallet-intro h1 { font-size: clamp(28px, 7vw, 40px); }
+}

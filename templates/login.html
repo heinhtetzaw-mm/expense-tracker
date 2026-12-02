@@ -1,0 +1,41 @@
+{% extends "auth_base.html" %}
+
+{% block title %}{{ _('Login | Expense Tracker') }}{% endblock %}
+{% block heading %}{{ _('Welcome back.') }}{% endblock %}
+{% block description %}{{ _('Log in to manage your expenses.') }}{% endblock %}
+
+{% block form %}
+        <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+            <div class="form-field">
+                <label for="username">{{ _('Username') }}</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    autocomplete="username"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="password">{{ _('Password') }}</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="primary-btn auth-submit">
+                {{ _('Log in') }}
+            </button>
+        </form>
+{% endblock %}
+
+{% block account_link %}
+{{ _("Don't have an account?") }} <a href="{{ url_for('register') }}">{{ _('Create account') }}</a>
+{% endblock %}

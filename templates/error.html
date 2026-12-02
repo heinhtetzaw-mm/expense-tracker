@@ -1,0 +1,7 @@
+{% extends "auth_base.html" %}
+{% block title %}{{ heading }} | Expense Tracker{% endblock %}
+{% block heading %}{{ heading }}{% endblock %}
+{% block description %}{{ description }}{% endblock %}
+{% block form %}
+<a href="{{ url_for('home') }}" class="primary-btn auth-submit">{{ _('Back to overview') }}</a>
+{% endblock %}

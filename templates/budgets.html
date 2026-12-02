@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Budgets | Expense Tracker') }}{% endblock %}
+{% block page_name %}{{ _('Budgets') }}{% endblock %}
+{% block intro %}
+<div class="wallet-intro">
+    <div>
+        <p class="wallet-eyebrow">{{ _('GIVE YOUR SPENDING A PLAN') }}</p>
+        <h1>{{ _('A little room to spare.') }}</h1>
+        <p>{{ _("Set your limits. See what's left. Adjust as life changes.") }}</p>
+    </div>
+</div>
+{% endblock %}
+{% block content %}
+{% if error %}<div class="notice error" role="alert">{{ error }}</div>{% endif %}
+
+<section class="section-box">
+    <h2>{{ _('Choose a month') }}</h2>
+    <form method="GET" action="{{ url_for('budgets') }}" class="filter-row budget-month-filter">
+        <div class="form-field">
+            <label for="budget-year">{{ _('Year') }}</label>
+            <input type="number" id="budget-year" name="year" min="1" max="9999" value="{{ selected_year }}" required>
+        </div>
+        <div class="form-field">
+            <label for="budget-month">{{ _('Month') }}</label>
+            <select id="budget-month" name="month">
+                {% for number, name in [(1,'January'),(2,'February'),(3,'March'),(4,'April'),(5,'May'),(6,'June'),(7,'July'),(8,'August'),(9,'September'),(10,'October'),(11,'November'),(12,'December')] %}
+                <option value="{{ number }}" {% if number == selected_month %}selected{% endif %}>{{ _(name) }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="primary-btn">{{ _('Show month') }}</button>
+    </form>
+</section>
+
+<div class="budget-page-grid">
+    <section class="section-box budget-editor">
+        <h2>{{ _('Your limits ·') }} {{ period }}</h2>
+        <p class="budget-muted">{{ _('Use whole yen. Leave a field empty to remove that limit. Limits are saved for this month only.') }}</p>
+        <form method="POST" action="{{ url_for('budgets') }}" class="auth-form">
+            <input type="hidden" name="csrf_token" value="{{ session['budget_csrf'] }}">
+            <input type="hidden" name="year" value="{{ selected_year }}">
+            <input type="hidden" name="month" value="{{ selected_month }}">
+            <div class="form-field">
+                <label for="limit-monthly">{{ _('Monthly budget (¥)') }}</label>
+                <input type="number" id="limit-monthly" name="monthly" min="1" max="999999999999" step="1" value="{{ values[''] }}" placeholder="{{ _('No limit set') }}">
+            </div>
+            <p class="budget-form-note">{{ _("Category limits help plan your spending. They don't add to the monthly budget and can be set independently.") }}</p>
+            {% for item in category_budgets %}
+            <div class="form-field">
+                <label for="limit-{{ item.category }}">{{ _('{category} budget (¥)', category=_(item.category)) }}</label>
+                <input type="number" id="limit-{{ item.category }}" name="{{ item.category }}" min="1" max="999999999999" step="1" value="{{ values[item.category] }}" placeholder="{{ _('No limit set') }}">
+            </div>
+            {% endfor %}
+            <button type="submit" class="primary-btn">{{ _('Save budgets') }}</button>
+        </form>
+    </section>
+    <div class="budget-breakdown">
+        <section class="section-box">
+            <h2>{{ _('Month at a glance ·') }} {{ period }}</h2>
+            {% with budget=monthly_budget, label="Monthly budget" %}{% include "budget_status.html" %}{% endwith %}
+        </section>
+        {% for item in category_budgets %}
+        <section class="section-box">
+            <h2>{{ _(item.category) }}</h2>
+            {% with budget=item, label=_(item.category) %}{% include "budget_status.html" %}{% endwith %}
+        </section>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

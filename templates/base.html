@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="{{ html_language }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ _('My wallet | Expense Tracker') }}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='interactions.css') }}">
+    <script id="ui-translations" type="application/json">{{ ui_translations|tojson }}</script>
+</head>
+{% macro navigation() %}
+<nav class="wallet-nav" aria-label="{{ _('Main navigation') }}">
+    <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}><span aria-hidden="true">01</span> {{ _('Overview') }}</a>
+    <a href="{{ url_for('expenses') }}" {% if request.endpoint in ['expenses', 'add_expense', 'edit_page', 'edit_expense'] %}aria-current="page"{% endif %}><span aria-hidden="true">02</span> {{ _('Expenses') }}</a>
+    <a href="{{ url_for('budgets') }}" {% if request.endpoint == 'budgets' %}aria-current="page"{% endif %}><span aria-hidden="true">03</span> {{ _('Budgets') }}</a>
+</nav>
+<form method="POST" action="{{ url_for('logout') }}" class="wallet-logout">
+    <button type="submit">{{ _('Log out') }} <span aria-hidden="true">↗</span></button>
+</form>
+{% endmacro %}
+<body class="wallet-page">
+    <a class="skip-link" href="#main-content">{{ _('Skip to content') }}</a>
+    <div class="wallet-shell">
+        <aside class="wallet-sidebar">
+            <a class="wallet-brand" href="{{ url_for('home') }}"><span class="brand-mark" aria-hidden="true">e.</span> Expense Tracker</a>
+            <p class="wallet-eyebrow">{{ _('MY MONEY') }}</p>
+            {{ navigation() }}
+            <p class="sidebar-note">{{ _('Small entries. A clearer picture.') }}</p>
+        </aside>
+        <div class="wallet-workspace">
+            <header class="wallet-topbar">
+                <span>{{ _('My wallet') }} <span class="topbar-divider">/</span> {% block page_name %}{{ _('Overview') }}{% endblock %}</span>
+                {% include "language_selector.html" %}
+                <details class="wallet-mobile-menu">
+                    <summary>{{ _('Menu') }}</summary>
+                    {{ navigation() }}
+                </details>
+            </header>
+            <main class="wallet-content {% block content_class %}{% endblock %}" id="main-content" tabindex="-1">
+                {% block intro %}
+                <div class="wallet-intro">
+                    <div>
+                        <p class="wallet-eyebrow">{{ _('YOUR EVERYDAY, IN PERSPECTIVE') }}</p>
+                        <h1>{{ _('Make room for what matters.') }}</h1>
+                        <p>{{ _('See where your money goes, one expense at a time.') }}</p>
+                    </div>
+                    <a class="primary-btn" href="{{ url_for('add_expense') }}">{{ _('+ Add expense') }}</a>
+                </div>
+                {% endblock %}
+                {% include "messages.html" %}
+                {% block content %}{% endblock %}
+                <footer class="wallet-footer">Expense Tracker <span>{{ _('One expense at a time.') }}</span></footer>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

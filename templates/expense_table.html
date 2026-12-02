@@ -1,0 +1,35 @@
+{% if expenses %}
+<div class="table-wrap">
+    <table>
+        <thead><tr>
+            <th scope="col">{{ _('Amount') }}</th><th scope="col">{{ _('Category') }}</th>
+            <th scope="col">{{ _('Date') }}</th><th scope="col">{{ _('Note') }}</th><th scope="col">{{ _('Actions') }}</th>
+        </tr></thead>
+        <tbody>
+            {% for e in expenses %}
+            <tr>
+                <td class="amount-cell" data-label="{{ _('Amount') }}">¥{{ '{:,.0f}'.format(e['amount']) }}</td>
+                <td data-label="{{ _('Category') }}">{{ _(e['category']) }}</td>
+                <td data-label="{{ _('Date') }}">{{ e['date'] }}</td>
+                <td data-label="{{ _('Note') }}">{{ e['note'] or '—' }}</td>
+                <td class="action-cell" data-label="{{ _('Actions') }}">
+                    <div class="expense-actions">
+                        <a class="edit-btn" href="{{ url_for('edit_page', expense_id=e['id'], **return_context) }}">{{ _('Edit') }}</a>
+                        <form action="{{ url_for('delete_expense', expense_id=e['id']) }}" method="POST" class="inline-form">
+                            {% include "expense_return_fields.html" %}
+                            <button type="submit" class="delete-btn">{{ _('Delete') }}</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="expense-empty">
+    <h3>{{ _('No expenses to show.') }}</h3>
+    <p class="budget-muted">{{ _('Add an expense or adjust your filters to find an existing entry.') }}</p>
+    <a class="primary-btn" href="{{ url_for('add_expense', **return_context) }}">{{ _('+ Add expense') }}</a>
+</div>
+{% endif %}
