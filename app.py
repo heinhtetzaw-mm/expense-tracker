@@ -4,10 +4,19 @@ import sqlite3
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from zoneinfo import ZoneInfo
 from urllib.parse import urlsplit, urlunsplit
+from zoneinfo import ZoneInfo
 
-from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
+from flask import (
+    Flask,
+    abort,
+    flash,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from translations import LANGUAGES, MESSAGES
@@ -400,21 +409,21 @@ def expense_page_data(limit=None):
         next_month = 1
         next_year += 1
 
-    return dict(
-        expenses=expenses,
-        selected_category=selected_category,
-        search=search,
-        total_all=total_all,
-        total_month=total_month,
-        selected_year=selected_year,
-        selected_month=selected_month,
-        prev_year=prev_year,
-        prev_month=prev_month,
-        next_year=next_year,
-        next_month=next_month,
-        month_filter=month_filter,
-        monthly_budget=monthly_budget,
-    )
+    return {
+        "expenses": expenses,
+        "selected_category": selected_category,
+        "search": search,
+        "total_all": total_all,
+        "total_month": total_month,
+        "selected_year": selected_year,
+        "selected_month": selected_month,
+        "prev_year": prev_year,
+        "prev_month": prev_month,
+        "next_year": next_year,
+        "next_month": next_month,
+        "month_filter": month_filter,
+        "monthly_budget": monthly_budget,
+    }
 
 
 @app.get("/")
